@@ -19,6 +19,7 @@ const rows = [
 const lookup = new Int16Array(1000);
 const flags = new Uint8Array(rows.length);
 const lengths = new Uint16Array(rows.length);
+const extensionRest = [101, 110, 115, 105, 111, 110];
 for (let r = 0; r < rows.length; r++) {
   const row = rows[r];
   const code = row[0];
@@ -40,9 +41,8 @@ function validExtension(b, pos, end) {
       pos++;
     } else if (pos < end && (b[pos] | 32) === 101) {
       if (pos + 6 > end) return false;
-      const rest = 'ension';
       for (let j = 0; j < 6; j++) {
-        if ((b[pos + j] | 32) !== rest.charCodeAt(j)) return false;
+        if ((b[pos + j] | 32) !== extensionRest[j]) return false;
       }
       pos += 6;
     }
